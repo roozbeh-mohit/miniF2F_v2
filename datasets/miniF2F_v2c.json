@@ -354,7 +354,7 @@
     "name": "numbertheory_notequiv2i2jasqbsqdiv8",
     "split": "valid",
     "informal_statement": "Let $a$ and $b$ be two integer numbers. Show that the following statement is false: $a$ and $b$ are both even iff $8 \\mid a^2 + b^2$.",
-    "formal_statement": "theorem numbertheory_notequiv2i2jasqbsqdiv8\n  (a b : ℤ):\n  ¬ (Even a ∧ Even b) ↔ 8 ∣ a ^ 2 + b ^ 2 := by",
+    "formal_statement": "theorem numbertheory_notequiv2i2jasqbsqdiv8 :\n  ¬ ∀ a b : ℤ, (Even a ∧ Even b) ↔ 8 ∣ a ^ 2 + b ^ 2 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -480,7 +480,7 @@
     "name": "imo_1959_p1",
     "split": "valid",
     "informal_statement": "Prove that the fraction $\\frac{21n+4}{14n+3}$ is irreducible for every natural number $n$.",
-    "formal_statement": "theorem imo_1959_p1 : ∀ n : ℕ, Irreducible ((21 * n + 4) / (14 * n + 3)) := by ",
+    "formal_statement": "theorem imo_1959_p1 (n : ℕ) : Nat.gcd (21 * n + 4) (14 * n + 3) = 1 := by ",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -2244,7 +2244,7 @@
     "name": "mathd_numbertheory_780",
     "split": "test",
     "informal_statement": "Suppose $m$ is a two-digit positive integer such that $6^{-1}\\pmod m$ exists and $6^{-1}\\equiv 6^2\\pmod m$. What is $m$? Show that it is 43.",
-    "formal_statement": "theorem mathd_numbertheory_780\n  (m : ℕ)\n  (h₀ : 10 ≤ m ∧ m ≤ 99)\n  (h₂ : ∃ (x:ZMod m), (x = 6⁻¹))\n  (h₃: x ≡ (6)^2 [MOD m]) :\n  m = 43 := by",
+    "formal_statement": "theorem mathd_numbertheory_780 (m x : ℤ) (h₀ : 10 ≤ m) (h₁ : m ≤ 99) (h₂ : 6 * x % m = 1)\n  (h₃ : (x - 6 ^ 2) % m = 0) : m = 43 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -3009,7 +3009,7 @@
     "name": "mathd_algebra_393",
     "split": "test",
     "informal_statement": "If $f(x)=4x^3+1$, find $f^{-1}(33)$. Show that it is 2.",
-    "formal_statement": "theorem mathd_algebra_393 \n  (f : ℝ → ℝ)\n  (h₀: f = fun x ↦ 4 * x ^ 3 + 1) :\n  f⁻¹ 33 = 2 := by",
+    "formal_statement": "theorem mathd_algebra_393 (σ : Equiv ℝ ℝ) (h₀ : ∀ x, σ.1 x = 4 * x ^ 3 + 1) : σ.2 33 = 2 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -3981,7 +3981,7 @@
     "name": "mathd_algebra_437",
     "split": "test",
     "informal_statement": "Find the integer that lies between $\\sqrt[3]{-45}$ and $\\sqrt[3]{-101}$. Show that it is -4.",
-    "formal_statement": "theorem mathd_algebra_437 (n : ℤ) (h₀ : -(45 ^ (1/3)) ≤ n) (h₁ : n ≤ -(101 ^ (1/3))) : n = -4 := by",
+    "formal_statement": "theorem mathd_algebra_437 (x y : ℝ) (n : ℤ) (h₀ : x ^ 3 = -45) (h₁ : y ^ 3 = -101) (h₂ : ↑n < x)\n  (h₃ : y < ↑n) : n = -4 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
