@@ -885,7 +885,7 @@
     "name": "mathd_algebra_275",
     "split": "valid",
     "informal_statement": "If $\\left(\\sqrt[4]{11}\\right)^{3x-3}=\\frac{1}{5}$, what is the value of $\\left(\\sqrt[4]{11}\\right)^{6x+2}$? Express your answer as a fraction. Show that it is \\frac{121}{25}.",
-    "formal_statement": "theorem mathd_algebra_275 (x : ℝ) (h : ((11 : ℝ) ^ (1 / 4)) ^ (3 * x - 3) = 1 / 5) :\n  ((11 : ℝ) ^ (1 / 4)) ^ (6 * x + 2) = 121 / 25 := by",
+    "formal_statement": "theorem mathd_algebra_275 (x : ℝ) (h : ((11 : ℝ) ^ ((1 : ℝ) / 4)) ^ (3 * x - 3) = 1 / 5) :\n  ((11 : ℝ) ^ ((1 : ℝ) / 4)) ^ (6 * x + 2) = 121 / 25 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -3648,7 +3648,7 @@
     "name": "mathd_algebra_282",
     "split": "test",
     "informal_statement": "Let \\[f(x) =\n\\begin{cases}\n|\\lfloor{x}\\rfloor| &\\text{if }x\\text{ is rational}, \\\\\n\\lceil{x}\\rceil^2 &\\text{if }x\\text{ is irrational}.\n\\end{cases}\n\\] Find $f(\\sqrt[3]{-8})+f(-\\pi)+f(\\sqrt{50})+f\\left(\\frac{9}{2}\\right)$. Show that it is 79.",
-    "formal_statement": "theorem mathd_algebra_282 (f : ℝ → ℝ) (h₀ : ∀ x : ℝ, ¬ (Irrational x) → f x = abs (Int.floor x))\n  (h₁ : ∀ x, Irrational x → f x = (Int.ceil x) ^ 2) :\n  f (8 ^ (1 / 3)) + f (-Real.pi) + f (Real.sqrt 50) + f (9 / 2) = 79 := by",
+    "formal_statement": "theorem mathd_algebra_282 (f : ℝ → ℝ) (h₀ : ∀ x : ℝ, ¬ (Irrational x) → f x = abs (Int.floor x))\n  (h₁ : ∀ x, Irrational x → f x = (Int.ceil x) ^ 2) (r : ℝ) (hr : r ^ 3 = -8) :\n  f r + f (-Real.pi) + f (Real.sqrt 50) + f (9 / 2) = 79 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
@@ -4170,7 +4170,7 @@
     "name": "amc12a_2020_p13",
     "split": "test",
     "informal_statement": "There are integers $a, b,$ and $c,$ each greater than $1,$ such that\n\n\n$\\sqrt[a]{N\\sqrt[b]{N\\sqrt[c]{N}}} = \\sqrt[36]{N^{25}}$\n\n\nfor all nonnegative $N$ where $N \\neq 1$. What is $b$? Show that it is 3.",
-    "formal_statement": "theorem amc12a_2020_p13 (a b c : ℕ) (h₁ : 1 < a ∧ 1 < b ∧ 1 < c)\n  (h₂ : ∀ n:NNReal, n ≠ 1 → (n * (n * n ^ (1 / c)) ^ (1 / b)) ^ (1 / a) = (n ^ 25) ^ (1 / 36)) : b = 3 := by",
+    "formal_statement": "theorem amc12a_2020_p13 (a b c : ℕ) (h₁ : 1 < a ∧ 1 < b ∧ 1 < c)\n  (h₂ : ∀ n:NNReal, n ≠ 1 → (n * (n * n ^ ((1 : ℝ) / c)) ^ ((1 : ℝ) / b)) ^ ((1 : ℝ) / a) = (n ^ 25) ^ ((1 : ℝ) / 36)) : b = 3 := by",
     "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Rat Finset Topology\n\n",
     "informal_proof": "",
     "formal_proof": ""
